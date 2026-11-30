@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { getJson } from './client.js';
 
 type ApiResource<T> = {
   data: T | null;
@@ -7,7 +6,7 @@ type ApiResource<T> = {
   error: string | null;
 };
 
-export function useApiResource<T>(path: string): ApiResource<T> {
+export function useApiResource<T>(load: () => Promise<T>): ApiResource<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -17,7 +16,7 @@ export function useApiResource<T>(path: string): ApiResource<T> {
     setLoading(true);
     setError(null);
 
-    getJson<T>(path)
+    load()
       .then((result) => {
         if (active) setData(result);
       })
@@ -31,7 +30,7 @@ export function useApiResource<T>(path: string): ApiResource<T> {
     return () => {
       active = false;
     };
-  }, [path]);
+  }, [load]);
 
   return { data, loading, error };
 }

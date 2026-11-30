@@ -1,10 +1,12 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 
 type Team = { _id?: string; name: string; mascot: string; members: unknown[] };
 type TeamsResponse = { teams: Team[] };
+const loadTeams = () => getJson<TeamsResponse>('/api/teams');
 
 export default function Teams() {
-  const { data, loading, error } = useApiResource<TeamsResponse>('/api/teams');
+  const { data, loading, error } = useApiResource(loadTeams);
   const teams = data?.teams ?? [];
 
   return (

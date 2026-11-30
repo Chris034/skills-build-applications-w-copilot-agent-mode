@@ -1,10 +1,12 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 
 type Activity = { _id?: string; type: string; minutes: number; points: number; occurredAt?: string };
 type ActivitiesResponse = { activities: Activity[] };
+const loadActivities = () => getJson<ActivitiesResponse>('/api/activities');
 
 export default function Activities() {
-  const { data, loading, error } = useApiResource<ActivitiesResponse>('/api/activities');
+  const { data, loading, error } = useApiResource(loadActivities);
   const activities = data?.activities ?? [];
 
   return (

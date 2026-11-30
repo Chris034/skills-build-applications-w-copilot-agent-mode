@@ -1,11 +1,14 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../api/useApiResource.js';
 
 type Workout = { _id?: string; title: string; focus?: string; minutes?: number; difficulty?: string; reason?: string };
 type SuggestionsResponse = { suggestions: Workout[] };
+const loadSuggestions = () => getJson<SuggestionsResponse>(
+  `/api/workouts/suggestions/${encodeURIComponent('mona@example.com')}`,
+);
 
 export default function Workouts() {
-  const email = encodeURIComponent('mona@example.com');
-  const { data, loading, error } = useApiResource<SuggestionsResponse>(`/api/workouts/suggestions/${email}`);
+  const { data, loading, error } = useApiResource(loadSuggestions);
   const suggestions = data?.suggestions ?? [];
 
   return (
